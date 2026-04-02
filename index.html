@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spanish Irregular Verbs Guide</title>
+<style>
+  :root {
+    --primary: #6c3fc5;
+    --secondary: #e84393;
+    --accent: #00c9a7;
+    --warm: #ff6b35;
+    --blue: #3a86ff;
+    --bg: #0f0e17;
+    --surface: #1a1828;
+    --surface2: #252338;
+    --text: #fffffe;
+    --muted: #a7a9be;
+    --border: #2e2c45;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(15,14,23,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    display: flex; align-items: center; gap: 0; overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  .nav-logo {
+    font-size: 1.1rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    white-space: nowrap; padding: 14px 20px 14px 0; margin-right: 8px;
+    border-right: 1px solid var(--border);
+  }
+  nav a {
+    color: var(--muted); text-decoration: none;
+    padding: 14px 14px; font-size: 0.82rem; white-space: nowrap;
+    transition: color .2s; border-bottom: 2px solid transparent;
+  }
+  nav a:hover { color: var(--text); border-bottom-color: var(--primary); }
+
+  /* LAYOUT */
+  .hero {
+    text-align: center;
+    padding: 70px 24px 50px;
+    background: radial-gradient(ellipse at 50% 0%, rgba(108,63,197,0.25) 0%, transparent 70%);
+    border-bottom: 1px solid var(--border);
+  }
+  .hero h1 {
+    font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 900;
+    background: linear-gradient(135deg, #fff 30%, var(--secondary));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 14px;
+  }
+  .hero p { color: var(--muted); font-size: 1.05rem; max-width: 620px; margin: 0 auto 24px; }
+  .tags { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .tag {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 20px; padding: 4px 14px; font-size: 0.8rem; color: var(--muted);
+  }
+
+  main { max-width: 860px; margin: 0 auto; padding: 40px 20px 80px; }
+
+  /* SECTIONS */
+  section { margin-bottom: 60px; scroll-margin-top: 70px; }
+  .section-label {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 8px;
+  }
+  h2 {
+    font-size: 1.6rem; font-weight: 800; margin-bottom: 6px;
+    line-height: 1.3;
+  }
+  h3 { font-size: 1.1rem; font-weight: 700; margin: 28px 0 10px; color: var(--text); }
+  p { color: var(--muted); margin-bottom: 14px; }
+  strong { color: var(--text); }
+
+  /* TRICK CARDS */
+  .trick-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 18px;
+    position: relative;
+    overflow: hidden;
+  }
+  .trick-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  }
+  .trick-card.purple::before { background: linear-gradient(90deg, var(--primary), var(--secondary)); }
+  .trick-card.teal::before { background: linear-gradient(90deg, var(--accent), var(--blue)); }
+  .trick-card.orange::before { background: linear-gradient(90deg, var(--warm), var(--secondary)); }
+  .trick-card.blue::before { background: linear-gradient(90deg, var(--blue), var(--accent)); }
+
+  .trick-header {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 10px;
+  }
+  .trick-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; flex-shrink: 0;
+  }
+  .trick-icon.purple { background: rgba(108,63,197,0.2); }
+  .trick-icon.teal { background: rgba(0,201,167,0.2); }
+  .trick-icon.orange { background: rgba(255,107,53,0.2); }
+  .trick-icon.blue { background: rgba(58,134,255,0.2); }
+
+  .trick-title { font-size: 1rem; font-weight: 700; }
+  .neuro-badge {
+    font-size: 0.7rem; color: var(--accent); background: rgba(0,201,167,0.1);
+    border: 1px solid rgba(0,201,167,0.3); border-radius: 20px;
+    padding: 2px 9px; margin-left: auto; white-space: nowrap;
+  }
+
+  /* VERB TABLE */
+  .verb-table-wrap { overflow-x: auto; margin: 16px 0; border-radius: 12px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    background: var(--surface2); color: var(--muted);
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 1px;
+    text-transform: uppercase; padding: 12px 16px; text-align: left;
+  }
+  td { padding: 11px 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.93rem; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+  td:first-child { color: var(--text); font-weight: 600; }
+  .highlight { color: var(--secondary) !important; font-weight: 700; }
+
+  /* STORY BOX */
+  .story-box {
+    background: linear-gradient(135deg, rgba(232,67,147,0.08), rgba(108,63,197,0.08));
+    border: 1px solid rgba(232,67,147,0.25);
+    border-radius: 12px; padding: 20px 22px; margin: 16px 0;
+    font-style: italic; color: #c9b8e8; font-size: 0.95rem; line-height: 1.8;
+  }
+  .story-box .story-label {
+    font-style: normal; font-weight: 700; font-size: 0.75rem;
+    text-transform: uppercase; letter-spacing: 1.5px;
+    color: var(--secondary); margin-bottom: 8px; display: block;
+  }
+
+  /* PATTERN BOX */
+  .pattern-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px; margin: 16px 0;
+  }
+  .pattern-card {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 16px; text-align: center;
+  }
+  .pattern-card .pattern-top {
+    font-size: 1.3rem; font-weight: 800; color: var(--accent); margin-bottom: 4px;
+  }
+  .pattern-card .pattern-label { font-size: 0.8rem; color: var(--muted); }
+  .pattern-card .pattern-verbs { font-size: 0.82rem; color: #8b8fa8; margin-top: 6px; }
+
+  /* SPACED REP */
+  .timeline {
+    display: flex; align-items: flex-start; gap: 0;
+    margin: 20px 0; position: relative;
+  }
+  .timeline::before {
+    content: ''; position: absolute;
+    top: 22px; left: 22px; right: 22px; height: 2px;
+    background: var(--border);
+  }
+  .timeline-step {
+    flex: 1; text-align: center; position: relative;
+  }
+  .step-dot {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--surface2); border: 2px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 10px; font-weight: 800; font-size: 0.85rem;
+    color: var(--text); position: relative; z-index: 1;
+    transition: all .3s;
+  }
+  .timeline-step.active .step-dot {
+    background: var(--primary); border-color: var(--primary);
+    box-shadow: 0 0 16px rgba(108,63,197,0.5);
+  }
+  .step-label { font-size: 0.72rem; color: var(--muted); line-height: 1.4; }
+  .step-time { font-size: 0.8rem; font-weight: 700; color: var(--accent); margin-bottom: 3px; }
+
+  /* MNEMONIC */
+  .mnemonic-row {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 12px; margin: 14px 0;
+  }
+  @media (max-width: 540px) { .mnemonic-row { grid-template-columns: 1fr; } }
+  .mnemonic-card {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px;
+  }
+  .mnemonic-verb { font-size: 1.05rem; font-weight: 800; color: var(--text); }
+  .mnemonic-means { font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; }
+  .mnemonic-story { font-size: 0.85rem; color: #b0a8cc; font-style: italic; }
+  .mnemonic-hook { color: var(--warm); font-weight: 700; font-style: normal; }
+
+  /* CHUNK BOX */
+  .chunk-box {
+    background: var(--surface2); border-left: 3px solid var(--accent);
+    border-radius: 0 10px 10px 0; padding: 16px 18px; margin: 14px 0;
+  }
+  .chunk-title { font-size: 0.8rem; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+
+  /* INFO CALLOUT */
+  .callout {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: rgba(58,134,255,0.07); border: 1px solid rgba(58,134,255,0.2);
+    border-radius: 12px; padding: 16px 18px; margin: 18px 0;
+  }
+  .callout-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 2px; }
+  .callout p { margin: 0; font-size: 0.9rem; }
+
+  /* SCHEDULE TABLE */
+  .schedule { margin: 18px 0; }
+  .schedule-row {
+    display: grid; grid-template-columns: 110px 1fr;
+    gap: 0; border: 1px solid var(--border);
+    border-radius: 10px; overflow: hidden; margin-bottom: 8px;
+  }
+  .sched-day {
+    background: var(--surface2); padding: 12px 14px;
+    font-weight: 700; font-size: 0.85rem; color: var(--text);
+    display: flex; align-items: center;
+  }
+  .sched-task {
+    background: var(--surface); padding: 12px 16px;
+    font-size: 0.88rem; color: var(--muted); display: flex; align-items: center;
+  }
+
+  /* ACCORDION */
+  details {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; margin-bottom: 10px; overflow: hidden;
+  }
+  summary {
+    padding: 14px 18px; cursor: pointer; font-weight: 600;
+    font-size: 0.95rem; list-style: none; display: flex;
+    justify-content: space-between; align-items: center;
+    user-select: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '＋'; color: var(--accent); font-size: 1rem; }
+  details[open] summary::after { content: '－'; }
+  .details-body { padding: 0 18px 18px; }
+
+  /* PROGRESS BAR (decorative) */
+  .progress-section {
+    background: var(--surface2); border-radius: 10px;
+    padding: 18px 20px; margin: 16px 0;
+  }
+  .prog-row { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+  .prog-label { font-size: 0.85rem; color: var(--muted); width: 160px; flex-shrink: 0; }
+  .prog-bar-bg {
+    flex: 1; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden;
+  }
+  .prog-bar { height: 100%; border-radius: 4px; transition: width 1s ease; }
+  .prog-pct { font-size: 0.8rem; color: var(--accent); width: 36px; text-align: right; flex-shrink: 0; }
+
+  /* DIVIDER */
+  hr { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+
+  /* STICKY TIP */
+  .tip-strip {
+    background: linear-gradient(90deg, rgba(0,201,167,0.1), rgba(58,134,255,0.1));
+    border: 1px solid rgba(0,201,167,0.2);
+    border-radius: 10px; padding: 14px 18px; margin: 18px 0;
+    font-size: 0.88rem; color: #a8e6da;
+  }
+  .tip-strip strong { color: var(--accent); }
+
+  code {
+    background: rgba(255,255,255,0.06); border-radius: 5px;
+    padding: 1px 7px; font-size: 0.9em; color: var(--accent);
+    font-family: monospace;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">🧠 Verbos</div>
+  <a href="#science">The Science</a>
+  <a href="#patterns">Patterns</a>
+  <a href="#mnemonics">Mnemonics</a>
+  <a href="#chunking">Chunking</a>
+  <a href="#spaced">Spaced Rep</a>
+  <a href="#stories">Stories</a>
+  <a href="#emotions">Emotions</a>
+  <a href="#schedule">Schedule</a>
+  <a href="#faq">FAQ</a>
+</nav>
+
+<div class="hero">
+  <h1>Master Spanish Irregular Verbs<br>Using Your Brain's Own Rules</h1>
+  <p>A neuroscience-backed system that turns the most feared part of Spanish into patterns, stories, and reflexes — not memorisation.</p>
+  <div class="tags">
+    <span class="tag">🔬 Neuroscience</span>
+    <span class="tag">🧩 Pattern Recognition</span>
+    <span class="tag">🗣️ Mnemonics</span>
+    <span class="tag">⏱️ Spaced Repetition</span>
+    <span class="tag">🎭 Story Memory</span>
+    <span class="tag">😂 Emotional Encoding</span>
+  </div>
+</div>
+
+<main>
+
+<!-- ══════════════════════════════════════════════ -->
+<section id="science">
+  <div class="section-label">Why Your Brain Struggles</div>
+  <h2>The Neuroscience of "Irregular"</h2>
+  <p>When linguists say a verb is <strong>"irregular,"</strong> they mean it doesn't follow the default rule your brain already learned. Your brain's basal ganglia memorise procedural rules (like <em>-ar → o, as, a…</em>), so when an exception appears, a prediction error fires — this is cognitive friction. The good news? That friction is actually a memory superpower if you use it right.</p>
+
+  <div class="trick-card purple">
+    <div class="trick-header">
+      <div class="trick-icon purple">⚡</div>
+      <div>
+        <div class="trick-title">Prediction Error = Free Memory</div>
+        <span class="neuro-badge">Dopaminergic System</span>
+      </div>
+    </div>
+    <p>Whenever your brain expects <em>yo sabo</em> but encounters <em>yo sé</em>, dopamine spikes. This surprise signal tells the hippocampus: <strong>"store this — it's important."</strong> So rather than dreading irregulars, <em>celebrate</em> each one as a free dopamine hit that cements memory faster than regular verbs ever could.</p>
+  </div>
+
+  <div class="trick-card teal">
+    <div class="trick-header">
+      <div class="trick-icon teal">🔄</div>
+      <div>
+        <div class="trick-title">Procedural vs. Declarative Memory</div>
+        <span class="neuro-badge">Hippocampus + Basal Ganglia</span>
+      </div>
+    </div>
+    <p>Regular conjugation lives in <strong>procedural memory</strong> (automatic, like riding a bike). Irregular forms start in <strong>declarative memory</strong> (conscious recall), but with enough repetition they migrate to procedural. Your goal is to repeat each irregular form <em>in context</em> until it feels as automatic as tying your shoes.</p>
+  </div>
+
+  <div class="trick-card orange">
+    <div class="trick-header">
+      <div class="trick-icon orange">🌐</div>
+      <div>
+        <div class="trick-title">Multi-Sensory Encoding</div>
+        <span class="neuro-badge">Cross-cortical Binding</span>
+      </div>
+    </div>
+    <p>Every extra sense you attach to a word creates another neural pathway to retrieve it. A verb linked to a <strong>sound + image + emotion + physical gesture</strong> has four times as many retrieval routes as one you just read on a list. This guide uses all of them.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════ -->
+<section id="patterns">
+  <div class="section-label">Cognitive Trick #1</div>
+  <h2>Pattern Recognition: The Brain's Favourite Shortcut</h2>
+  <p>Your neocortex is obsessed with patterns. Instead of learning 300 "random" irregular verbs, learn <strong>12 patterns</strong> that cover ~80% of all irregularities. The brain stores these as compressed templates, not individual items — reducing cognitive load dramatically.</p>
+
+  <h3>🔴 Stem-Changing Verbs (E→IE, O→UE, E→I)</h3>
+  <p>The stem changes only when the stress falls on the stem — in the famous <strong>"boot" or "shoe" pattern</strong>. Visualise a boot shape over the conjugation table: forms inside the boot change, outside stay regular.</p>
+
+  <div class="pattern-grid">
+    <div class="pattern-card">
+      <div class="pattern-top">E → IE</div>
+      <div class="pattern-label">Boot Pattern</div>
+      <div class="pattern-verbs">querer, pensar, entender, empezar, perder, venir*, tener*</div>
+    </div>
+    <div class="pattern-card">
+      <div class="pattern-top">O → UE</div>
+      <div class="pattern-label">Boot Pattern</div>
+      <div class="pattern-verbs">poder, volver, dormir, morir, encontrar, recordar, costar</div>
+    </div>
+    <div class="pattern-card">
+      <div class="pattern-top">E → I</div>
+      <div class="pattern-label">-IR verbs only</div>
+      <div class="pattern-verbs">pedir, servir, seguir, repetir, vestir, elegir, reír</div>
+    </div>
+    <div class="pattern-card">
+      <div class="pattern-top">U → UE</div>
+      <div class="pattern-label">Rare</div>
+      <div class="pattern-verbs">jugar (only common one)</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-icon">🧠</div>
+    <p><strong>The Boot Visual:</strong> Draw the conjugation table (yo, tú, él / nosotros, vosotros, ellos). Draw a boot around yo, tú, él, ellos — these 4 change. Nosotros and vosotros stay regular. Every time you see a stem-changer, mentally draw this boot. You're training your prefrontal cortex to auto-apply the template.</p>
+  </div>
+
+  <div class="verb-table-wrap">
+    <table>
+      <tr><th>Infinitive</th><th>Yo</th><th>Tú</th><th>Él/Ella</th><th>Nosotros</th><th>Ellos</th></tr>
+      <tr><td>querer</td><td class="highlight">quiero</td><td class="highlight">quieres</td><td class="highlight">quiere</td><td>queremos</td><td class="highlight">quieren</td></tr>
+      <tr><td>poder</td><td class="highlight">puedo</td><td class="highlight">puedes</td><td class="highlight">puede</td><td>podemos</td><td class="highlight">pueden</td></tr>
+      <tr><td>pedir</td><td class="highlight">pido</td><td class="highlight">pides</td><td class="highlight">pide</td><td>pedimos</td><td class="highlight">piden</td></tr>
+    </table>
+  </div>
+
+  <h3>🟣 The "GO" Verbs — Yo Irregulars</h3>
+  <p>A large family of verbs inserts <strong>-go</strong> in the <code>yo</code> form only, then conjugates normally. Learn the group, not each verb individually.</p>
+
+  <div class="chunk-box">
+    <div class="chunk-title">GO VERB FAMILY — memorise as a set</div>
+    <div class="pattern-grid" style="margin:10px 0 0;">
+      <div class="pattern-card"><div class="pattern-top">tengo</div><div class="pattern-label">tener — to have</div></div>
+      <div class="pattern-card"><div class="pattern-top">vengo</div><div class="pattern-label">venir — to come</div></div>
+      <div class="pattern-card"><div class="pattern-top">pongo</div><div class="pattern-label">poner — to put</div></div>
+      <div class="pattern-card"><div class="pattern-top">salgo</div><div class="pattern-label">salir — to leave</div></div>
+      <div class="pattern-card"><div class="pattern-top">digo</div><div class="pattern-label">decir — to say</div></div>
+      <div class="pattern-card"><div class="pattern-top">traigo</div><div class="pattern-label">traer — to bring</div></div>
+      <div class="pattern-card"><div class="pattern-top">hago</div><div class="pattern-label">hacer — to do/make</div></div>
+      <div class="pattern-card"><div class="pattern-top">oigo</div><div class="pattern-label">oír — to hear</div></div>
+    </div>
+  </div>
+
+  <div class="tip-strip">
+    <strong>💡 Neuro-tip:</strong> Say all GO verbs in one breath as a rhythm: <em>"tengo, vengo, pongo, salgo, digo, traigo, hago, oigo."</em> Set it to a beat. Procedural/musical memory (cerebellum) stores sequences far more durably than lists.
+  </div>
+
+  <h3>🟢 Spelling-Change Verbs (Orthographic)</h3>
+  <p>These aren't truly irregular — they change spelling to <em>preserve pronunciation</em>. Understanding the phonetic rule makes them instantly logical.</p>
+
+  <div class="verb-table-wrap">
+    <table>
+      <tr><th>Ending</th><th>Change</th><th>Why</th><th>Example</th></tr>
+      <tr><td>-car</td><td>c → qu before e</td><td>c before e = "s" sound; qu = "k" sound</td><td>buscar → <span class="highlight">busqué</span></td></tr>
+      <tr><td>-gar</td><td>g → gu before e</td><td>g before e = "h" sound; gu = "g" sound</td><td>llegar → <span class="highlight">llegué</span></td></tr>
+      <tr><td>-zar</td><td>z → c before e</td><td>z before e is unusual in Spanish</td><td>empezar → <span class="highlight">empecé</span></td></tr>
+      <tr><td>-ger/gir</td><td>g → j before o/a</td><td>g before o/a = "g" sound needed</td><td>escoger → <span class="highlight">escojo</span></td></tr>
+    </table>
+  </div>
+
+  <h3>🔵 The Saber/Conocer Split + Other Isolated Weirds</h3>
+  <p>A small group has truly unpredictable yo forms. These must be memorised individually — but use mnemonics (next section).</p>
+
+  <div class="verb-table-wrap">
+    <table>
+      <tr><th>Verb</th><th>Meaning</th><th>Yo (present)</th><th>Key Irregularity</th></tr>
+      <tr><td>ser</td><td>to be (permanent)</td><td class="highlight">soy</td><td>Entirely suppletive (from Latin roots)</td></tr>
+      <tr><td>estar</td><td>to be (temporary)</td><td class="highlight">estoy</td><td>-oy ending</td></tr>
+      <tr><td>ir</td><td>to go</td><td class="highlight">voy</td><td>Entirely suppletive; future from ir stem</td></tr>
+      <tr><td>dar</td><td>to give</td><td class="highlight">doy</td><td>-oy ending (like ser/estar/ir)</td></tr>
+      <tr><td>saber</td><td>to know (facts)</td><td class="highlight">sé</td><td>Reduced to single letter</td></tr>
+      <tr><td>ver</td><td>to see</td><td class="highlight">veo</td><td>Keeps the e from the stem</td></tr>
+      <tr><td>caber</td><td>to fit</td><td class="highlight">quepo</td><td>Highly unusual</td></tr>
+    </table>
+  </div>
+
+  <div class="callout">
+    <div class="callout-icon">🧠</div>
+    <p><strong>The "-OY Gang:</strong> Ser, estar, ir, and dar all end in <em>-oy</em> in the yo form (soy, estoy, voy, doy). Chunk them as the <strong>OY GANG</strong>. Imagine four friends who all say "Oy!" when you greet them. Pattern stored.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════ -->
+<section id="mnemonics">
+  <div class="section-label">Cognitive Trick #2</div>
+  <h2>Mnemonics & Keyword Method</h2>
+  <p>The <strong>Keyword Method</strong> (Atkinson & Raugh, 1975) is the single most evidence-backed vocabulary learning technique. You link a foreign word to a vivid, bizarre mental image involving a similar-sounding keyword in your own language. Absurd = memorable (the <em>bizarreness effect</em> in memory research).</p>
+
+  <div class="trick-card purple">
+    <div class="trick-header">
+      <div class="trick-icon purple">🗝️</div>
+      <div>
+        <div class="trick-title">The Keyword Method — How It Works</div>
+        <span class="neuro-badge">Elaborative Encoding</span>
+      </div>
+    </div>
+    <p><strong>Step 1:</strong> Find a word in English that <em>sounds like</em> the Spanish verb (or its irregular form). <br>
+    <strong>Step 2:</strong> Create a vivid, absurd, preferably funny image linking that sound to the meaning. <br>
+    <strong>Step 3:</strong> When you see the verb, the image fires, and the meaning + irregular form surface together.</p>
+  </div>
+
+  <h3>Ready-Made Mnemonics for High-Frequency Irregulars</h3>
+  <div class="mnemonic-row">
+    <div class="mnemonic-card">
+      <div class="mnemonic-verb">IR → VOY</div>
+      <div class="mnemonic-means">"I go"</div>
+      <div class="mnemonic-story">I say <span class="mnemonic-hook">"Oi! Voy!"</span> (oi! = Brit exclamation, VOY = I go) as I dash out the door. The Oi! is so loud everyone stares.</div>
+    </div>
+    <div class="mnemonic-card">
+      <div class="mnemonic-verb">SABER → SÉ</div>
+      <div class="mnemonic-means">"I know"</div>
+      <div class="mnemonic-story">A <span class="mnemonic-hook">SABRE</span> (sword) slashes a "K" shape into the wall — <em>K = "I Know."</em> Just one letter left: <em>sé.</em></div>
+    </div>
+    <div class="mnemonic-card">
+      <div class="mnemonic-verb">HACER → HAGO</div>
+      <div class="mnemonic-means">"I do/make"</div>
+      <div class="mnemonic-story">A <span class="mnemonic-hook">HACKER</span> types furiously: <em>"I make (hago) chaos."</em> The -go suffix is the hacker's signature.</div>
+    </div>
+    <div class="mnemonic-card">
+      <div class="mnemonic-verb">TENER → TENGO</div>
+      <div class="mnemonic-means">"I have"</div>
+      <div class="mnemonic-story">I <span class="mnemonic-hook">TEN-GO</span> to the shop and grab ten items — <em>I have ten things</em> in my basket.</div>
+    </div>
+    <div class="mnemonic-card">
+      <div class="mnemonic-verb">PODER → PUEDO</div>
+      <div class="mnemonic-means">"I can"</div>
+      <div class="mnemonic-story">A <span class="mnemonic-hook">POODLE</span> in a cape shouts <em>"¡Puedo!"</em> as it leaps over obstacles. Poodle = poder.</div>
+    </div>
+    <div class="mnemonic-card">
+      <div class="mnemonic-verb">QUERER → QUIERO</div>
+      <div class="mnemonic-means">"I want/love"</div>
+      <div class="mnemonic-story">A <span class="mnemonic-hook">CHEERLEADER</span> chants <em>"Quiero! Quiero!"</em> — she <em>wants</em> her team to win desperately.</div>
+    </div>
+    <div class="mnemonic-card">
+      <div class="mnemonic-verb">DECIR → DIGO</div>
+      <div class="mnemonic-means">"I say"</div>
+      <div class="mnemonic-story">A <span class="mnemonic-hook">DETECTIVE</span> says <em>"Digo!"</em> as he points accusingly. His catchphrase.</div>
+    </div>
+    <div class="mnemonic-card">
+      <div class="mnemonic-verb">VENIR → VENGO</div>
+      <div class="mnemonic-means">"I come"</div>
+      <div class="mnemonic-story">You yell <em>"VENGEANCE!"</em> as you arrive dramatically — <span class="mnemonic-hook">VEN-GO</span>, I come for revenge.</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-icon">🎨</div>
+    <p><strong>Make your own:</strong> Research shows self-generated mnemonics are 40% more memorable than ones given to you (Generation Effect, Slamecka & Graf, 1978). Use the templates above as models, then invent your own stranger, funnier, more personal versions.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════ -->
+<section id="chunking">
+  <div class="section-label">Cognitive Trick #3</div>
+  <h2>Chunking: Working Memory Expansion</h2>
+  <p>Working memory holds roughly <strong>4±1 "chunks"</strong> (Cowan, 2001). A single irregular conjugation table has 6 forms — that's too many. But if you chunk them into <em>sub-patterns</em>, you can compress 6 items into 2–3 chunks. Your prefrontal cortex loves this.</p>
+
+  <div class="trick-card teal">
+    <div class="trick-header">
+      <div class="trick-icon teal">📦</div>
+      <div>
+        <div class="trick-title">The 3-Chunk Method for Any Verb</div>
+        <span class="neuro-badge">Working Memory Optimisation</span>
+      </div>
+    </div>
+    <p>For any irregular verb, identify and memorise only <strong>3 chunks</strong>:</p>
+    <p><strong>Chunk 1:</strong> The yo form (often the only irregularity in present tense)<br>
+    <strong>Chunk 2:</strong> The stem change pattern (if applicable, applies to tú/él/ellos)<br>
+    <strong>Chunk 3:</strong> Nosotros/vosotros (usually regular — just apply endings)</p>
+  </div>
+
+  <h3>Example: TENER fully chunked</h3>
+  <div class="pattern-grid">
+    <div class="pattern-card">
+      <div class="pattern-top">tengo</div>
+      <div class="pattern-label">Chunk 1: yo (GO verb)</div>
+    </div>
+    <div class="pattern-card">
+      <div class="pattern-top">tien–</div>
+      <div class="pattern-label">Chunk 2: E→IE stem (tú/él/ellos)</div>
+    </div>
+    <div class="pattern-card">
+      <div class="pattern-top">ten–</div>
+      <div class="pattern-label">Chunk 3: regular stem (nos/vos)</div>
+    </div>
+  </div>
+
+  <p>So instead of 6 separate conjugations, you store: <code>tengo</code> + <code>boot-stem tien-</code> + <code>regular ten-</code>. That's 3 chunks, covering 6 forms. Apply the endings (-es, -e, -emos, -éis, -en) automatically.</p>
+
+  <h3>Dual-Irregular Verbs: TENER and VENIR</h3>
+  <p>Both tener and venir are double irregulars (GO + stem change). Learn them as a <strong>pair</strong> — the same pattern applies to both. Storing them together is called <em>relational encoding</em> and nearly doubles retention.</p>
+
+  <div class="verb-table-wrap">
+    <table>
+      <tr><th></th><th>TENER</th><th>VENIR</th></tr>
+      <tr><td>yo</td><td class="highlight">tengo</td><td class="highlight">vengo</td></tr>
+      <tr><td>tú</td><td class="highlight">tienes</td><td class="highlight">vienes</td></tr>
+      <tr><td>él/ella</td><td class="highlight">tiene</td><td class="highlight">viene</td></tr>
+      <tr><td>nosotros</td><td>tenemos</td><td>venemos ❌ → <span class="highlight">venimos</span></td></tr>
+      <tr><td>vosotros</td><td>tenéis</td><td>venís</td></tr>
+      <tr><td>ellos</td><td class="highlight">tienen</td><td class="highlight">vienen</td></tr>
+    </table>
+  </div>
+  <p style="font-size:0.85rem;">Note: nosotros venimos (not venemos) — venir is -IR, so the ending is -imos. One extra chunk to store.</p>
+</section>
+
+<!-- ══════════════════════════════════════════════ -->
+<section id="spaced">
+  <div class="section-label">Cognitive Trick #4</div>
+  <h2>Spaced Repetition: The Forgetting Curve Hack</h2>
+  <p>Ebbinghaus (1885) showed that memory decays exponentially. But reviewing at the <em>exact moment you're about to forget</em> resets the curve at a higher level each time — and the interval grows longer. This is the science behind Anki and similar tools.</p>
+
+  <div class="trick-card blue">
+    <div class="trick-header">
+      <div class="trick-icon blue">📈</div>
+      <div>
+        <div class="trick-title">The Forgetting Curve & Optimal Review Windows</div>
+        <span class="neuro-badge">Hippocampal Consolidation</span>
+      </div>
+    </div>
+    <p>Each successful review at the right time <strong>doubles (roughly) the retention interval.</strong> Review too early and you waste time. Review too late and you've nearly forgotten. The sweet spot is when you recall something with <em>mild effort</em> — this is called the <strong>desirable difficulty principle</strong>.</p>
+  </div>
+
+  <h3>Optimal Review Schedule for New Verb Forms</h3>
+  <div class="timeline">
+    <div class="timeline-step active">
+      <div class="step-dot">1</div>
+      <div class="step-time">Day 1</div>
+      <div class="step-label">Learn it<br>+ first review<br>same day</div>
+    </div>
+    <div class="timeline-step active">
+      <div class="step-dot">2</div>
+      <div class="step-time">Day 2</div>
+      <div class="step-label">Review<br>(~80%<br>retained)</div>
+    </div>
+    <div class="timeline-step active">
+      <div class="step-dot">3</div>
+      <div class="step-time">Day 5</div>
+      <div class="step-label">Review<br>(interval<br>doubles)</div>
+    </div>
+    <div class="timeline-step active">
+      <div class="step-dot">4</div>
+      <div class="step-time">Day 14</div>
+      <div class="step-label">Review<br>(long-term<br>storage)</div>
+    </div>
+    <div class="timeline-step">
+      <div class="step-dot">5</div>
+      <div class="step-time">Day 35</div>
+      <div class="step-label">Final<br>review<br>(near-permanent)</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-icon">🃏</div>
+    <p><strong>Tool recommendation:</strong> Use <strong>Anki</strong> (free) with a Spanish conjugation deck. Anki implements the SM-2 algorithm which automatically calculates optimal review times. Add your mnemonic images to the cards. The combination of spaced repetition + mnemonics is the single most effective approach known to memory science.</p>
+  </div>
+
+  <h3>Active Recall vs. Passive Review</h3>
+  <p>The <strong>Testing Effect</strong> (Roediger & Butler, 2011) shows that testing yourself is ~2x more effective than re-reading. Never study by reading a conjugation table passively. Always: cover one column, guess the form, then reveal. Even getting it wrong strengthens the trace (error-correction learning).</p>
+
+  <div class="trick-card orange">
+    <div class="trick-header">
+      <div class="trick-icon orange">✋</div>
+      <div>
+        <div class="trick-title">The Hand Method (Physical + Verbal)</div>
+        <span class="neuro-badge">Embodied Cognition</span>
+      </div>
+    </div>
+    <p>Hold out your hand. Each finger = a conjugation. Touch each finger as you say the form aloud. This engages <strong>motor cortex, auditory cortex, and proprioception</strong> simultaneously — three separate encoding pathways for the same information. Studies show physical gesture during learning improves retention by up to 33%.</p>
+    <p>Thumb = yo &nbsp;|&nbsp; Index = tú &nbsp;|&nbsp; Middle = él &nbsp;|&nbsp; Ring = nosotros &nbsp;|&nbsp; Pinky = ellos</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════ -->
+<section id="stories">
+  <div class="section-label">Cognitive Trick #5</div>
+  <h2>Narrative Memory & Story Chains</h2>
+  <p>The human brain is a story-processing machine. Narrative activates the hippocampus, prefrontal cortex, sensory cortices, AND the default mode network simultaneously — creating the richest possible memory encoding. Isolated facts are forgotten; stories are remembered.</p>
+
+  <div class="trick-card purple">
+    <div class="trick-header">
+      <div class="trick-icon purple">📖</div>
+      <div>
+        <div class="trick-title">The Story Chain Method</div>
+        <span class="neuro-badge">Default Mode Network</span>
+      </div>
+    </div>
+    <p>Link a group of irregular verbs into a single absurd mini-story. Each irregular form appears in the story in context. Your brain stores the narrative; the conjugations come with it for free.</p>
+  </div>
+
+  <h3>Story for the GO Verb Family</h3>
+  <div class="story-box">
+    <span class="story-label">📜 The GO Gang Story</span>
+    <em>Yo <strong>tengo</strong> una mochila rara. De ella <strong>salgo</strong> como un mago. <strong>Pongo</strong> la mano dentro y <strong>traigo</strong> un pato enorme. El pato <strong>dice</strong> algo raro y <strong>hace</strong> un baile. <strong>Oigo</strong> música extraña — ¡y entonces <strong>vengo</strong> a la conclusión de que todo esto es un sueño!</em>
+    <br><br>
+    <strong>Translation:</strong> <em>I have a weird backpack. From it I come out like a magician. I put my hand inside and bring a huge duck. The duck says something weird and does a dance. I hear strange music — and then I come to the conclusion that this is all a dream!</em>
+  </div>
+
+  <p>This one story contains: <code>tengo, salgo, pongo, traigo, dice (digo), hace (hago), oigo, vengo</code> — 8 GO verb irregulars stored in one narrative.</p>
+
+  <h3>Story for Ser, Estar, Ir, Dar (The OY Gang)</h3>
+  <div class="story-box">
+    <span class="story-label">📜 The OY Gang Story</span>
+    <em>Yo <strong>soy</strong> un chef famoso. <strong>Estoy</strong> en la cocina. <strong>Voy</strong> al mercado a buscar ingredientes y le <strong>doy</strong> una propina enorme al vendedor. Él me mira y dice: "¡OY, gracias!"</em>
+    <br><br>
+    <strong>Translation:</strong> <em>I am a famous chef. I am in the kitchen. I go to the market to find ingredients and I give a huge tip to the seller. He looks at me and says: "OY, thank you!"</em>
+  </div>
+
+  <h3>Memory Palace Extension</h3>
+  <p>For maximum retention, place each story in a room of a familiar building (your home). Walk through the building in your mind. This is the <strong>Method of Loci</strong> — used by memory champions to recall thousands of items. Assign GO verbs to your kitchen, OY verbs to your living room, stem-changers to your bedroom.</p>
+</section>
+
+<!-- ══════════════════════════════════════════════ -->
+<section id="emotions">
+  <div class="section-label">Cognitive Trick #6</div>
+  <h2>Emotional Encoding & Context</h2>
+
+  <div class="trick-card orange">
+    <div class="trick-header">
+      <div class="trick-icon orange">❤️</div>
+      <div>
+        <div class="trick-title">The Amygdala Boost</div>
+        <span class="neuro-badge">Amygdala-Hippocampus Link</span>
+      </div>
+    </div>
+    <p>Emotionally charged material is processed by the amygdala, which sends a "record this!" signal to the hippocampus. This is why you remember where you were during a major life event but forget what you had for lunch last Wednesday. <strong>Attach emotion to every irregular verb.</strong></p>
+  </div>
+
+  <h3>Techniques for Emotional Encoding</h3>
+
+  <details>
+    <summary>😂 Absurdity & Humour</summary>
+    <div class="details-body">
+      <p>The funnier and more ridiculous your mnemonic image, the better. Your brain evolved to pay attention to unexpected, bizarre, or socially awkward events. A poodle conjugating verbs, a duck doing flamenco, a talking sabre — all of these trigger a mild amusement response that boosts hippocampal encoding. Never make your images boring.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>🎵 Music & Rhythm (Earworm Effect)</summary>
+    <div class="details-body">
+      <p>The cerebellum and basal ganglia process rhythm and sequence. Setting conjugations to a melody you already know creates a powerful retrieval cue. Try chanting verb forms to the rhythm of a song you know. The tune becomes a retrieval key — hearing the melody mentally cues the conjugation. This is why children's alphabet songs work so well.</p>
+      <p>Example rhythm for PODER: <em>"pue-do, pue-des, pue-de, po-DE-mos, po-DÉIS, pue-den"</em> — tap it out, stress the stem changes.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>🎭 Role-Play & Talking to Yourself</summary>
+    <div class="details-body">
+      <p>Speaking activates Broca's area and the motor cortex (mouth/tongue movements) in addition to memory areas. Narrate your daily routine in Spanish, using irregular verbs. <em>"Yo tengo hambre. Voy a la cocina. Hago un sándwich. Pongo el queso..."</em> Real-life context creates <strong>episodic memory</strong> — the strongest type — rather than semantic (list) memory.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>👁️ Visualisation & Mental Cinema</summary>
+    <div class="details-body">
+      <p>When you create a mnemonic image, don't just think about it abstractly — <em>see</em> it in vivid, cinematic detail. What colours are in the scene? What sounds? Is it day or night? The more sensory detail, the more cortical regions activate simultaneously, and the stronger the memory trace. Your brain cannot easily distinguish between a vividly imagined scene and a real memory.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>💪 Physical Action (Embodied Learning)</summary>
+    <div class="details-body">
+      <p>Act out the meaning of each verb as you say the irregular form. For <em>poner</em>, physically put something down as you say <em>"pongo."</em> For <em>ir</em>, take a step forward as you say <em>"voy."</em> Motor memory (stored in the cerebellum and motor cortex) is extremely durable — this is why you don't forget how to ride a bike. Binding language to body movement is powerful and underused.</p>
+    </div>
+  </details>
+</section>
+
+<!-- ══════════════════════════════════════════════ -->
+<section id="schedule">
+  <div class="section-label">The System</div>
+  <h2>Your 8-Week Learning Schedule</h2>
+  <p>Here's how to sequence everything into a complete system. Each week focuses on one pattern cluster, ensuring deep encoding before moving on — this is <strong>interleaving</strong> combined with <strong>mastery learning</strong>.</p>
+
+  <div class="progress-section">
+    <div class="prog-row"><div class="prog-label">Wk 1: OY Gang + Ser/Ir</div><div class="prog-bar-bg"><div class="prog-bar" style="width:100%;background:linear-gradient(90deg,#6c3fc5,#e84393)"></div></div><div class="prog-pct">Wk 1</div></div>
+    <div class="prog-row"><div class="prog-label">Wk 2: GO Verbs</div><div class="prog-bar-bg"><div class="prog-bar" style="width:87%;background:linear-gradient(90deg,#6c3fc5,#e84393)"></div></div><div class="prog-pct">Wk 2</div></div>
+    <div class="prog-row"><div class="prog-label">Wk 3: E→IE Boot</div><div class="prog-bar-bg"><div class="prog-bar" style="width:75%;background:linear-gradient(90deg,#3a86ff,#00c9a7)"></div></div><div class="prog-pct">Wk 3</div></div>
+    <div class="prog-row"><div class="prog-label">Wk 4: O→UE Boot</div><div class="prog-bar-bg"><div class="prog-bar" style="width:62%;background:linear-gradient(90deg,#3a86ff,#00c9a7)"></div></div><div class="prog-pct">Wk 4</div></div>
+    <div class="prog-row"><div class="prog-label">Wk 5: E→I (-IR verbs)</div><div class="prog-bar-bg"><div class="prog-bar" style="width:50%;background:linear-gradient(90deg,#ff6b35,#e84393)"></div></div><div class="prog-pct">Wk 5</div></div>
+    <div class="prog-row"><div class="prog-label">Wk 6: Orthographic</div><div class="prog-bar-bg"><div class="prog-bar" style="width:37%;background:linear-gradient(90deg,#ff6b35,#e84393)"></div></div><div class="prog-pct">Wk 6</div></div>
+    <div class="prog-row"><div class="prog-label">Wk 7: Preterite irregulars</div><div class="prog-bar-bg"><div class="prog-bar" style="width:25%;background:linear-gradient(90deg,#00c9a7,#3a86ff)"></div></div><div class="prog-pct">Wk 7</div></div>
+    <div class="prog-row"><div class="prog-label">Wk 8: Mixed interleaving</div><div class="prog-bar-bg"><div class="prog-bar" style="width:12%;background:linear-gradient(90deg,#00c9a7,#3a86ff)"></div></div><div class="prog-pct">Wk 8</div></div>
+  </div>
+
+  <h3>Daily Micro-Session Structure (20 min/day)</h3>
+  <div class="schedule">
+    <div class="schedule-row">
+      <div class="sched-day">⏱️ Min 1–5</div>
+      <div class="sched-task">Active recall of yesterday's verbs (cover & guess, or Anki cards)</div>
+    </div>
+    <div class="schedule-row">
+      <div class="sched-day">⏱️ Min 5–12</div>
+      <div class="sched-task">Learn 2–3 new verb forms using mnemonic + story + gesture</div>
+    </div>
+    <div class="schedule-row">
+      <div class="sched-day">⏱️ Min 12–17</div>
+      <div class="sched-task">Use new verbs in 5 sentences about your real life (context encoding)</div>
+    </div>
+    <div class="schedule-row">
+      <div class="sched-day">⏱️ Min 17–20</div>
+      <div class="sched-task">Immediate review: recall all new forms without looking (retrieval practice)</div>
+    </div>
+  </div>
+
+  <div class="tip-strip">
+    <strong>💡 Sleep is the secret weapon:</strong> Memory consolidation happens during sleep — specifically during slow-wave sleep when the hippocampus replays the day's learning to the cortex. Study before bed, sleep 7–8 hours, and let your brain do the work for free.
+  </div>
+
+  <h3>The Interleaving Bonus (Week 8+)</h3>
+  <p>Once you know all patterns, mix them up randomly during review. Research by Kornell & Bjork (2008) showed that <strong>interleaved practice</strong> feels harder but produces ~50% better long-term retention than blocked practice (studying one pattern at a time). Difficulty = learning.</p>
+</section>
+
+<!-- ══════════════════════════════════════════════ -->
+<section id="faq">
+  <div class="section-label">Common Questions</div>
+  <h2>FAQ</h2>
+
+  <details>
+    <summary>How many irregular verbs do I actually need to know?</summary>
+    <div class="details-body">
+      <p>For everyday fluency, you need roughly <strong>50–80 high-frequency irregular verbs</strong>. The top 20 (ser, estar, ir, tener, hacer, poder, querer, decir, venir, poner, saber, dar, ver, salir, traer, oír, seguir, pedir, dormir, jugar) cover an enormous percentage of real speech. Master those first — everything else is a bonus.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Should I learn all tenses at once?</summary>
+    <div class="details-body">
+      <p>No — focus on <strong>present tense first</strong>, then preterite (past), then future/conditional (which are actually more regular!). The subjunctive comes later. Cognitive load is real: trying to learn all tenses simultaneously creates interference. Master one tense to automaticity before adding the next.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>What about preterite irregulars? They seem totally random.</summary>
+    <div class="details-body">
+      <p>They're less random than they look! A large group shares the same endings regardless of stem: <em>-e, -iste, -o, -imos, -isteis, -ieron.</em> Learn these endings ONCE. Then memorise only the stems: <em>tuv- (tener), estuv- (estar), andув- (andar), hic-/hiz- (hacer), pud- (poder), pus- (poner), dij- (decir), traj- (traer), quis- (querer), vin- (venir).</em> Chunk the stems into rhythm: <em>"tuv, estuv, andув, hic, pud, pus, dij, traj, quis, vin."</em></p>
+    </div>
+  </details>
+
+  <details>
+    <summary>I keep mixing up ser and estar. Help!</summary>
+    <div class="details-body">
+      <p>This is the most common struggle for English speakers. Use the <strong>DOCTOR vs. PLACE acronym:</strong><br><br>
+      <strong>SER = DOCTOR:</strong> Description, Occupation, Characteristics, Time, Origin, Relationships<br>
+      <strong>ESTAR = PLACE:</strong> Position, Location, Action, Condition, Emotion<br><br>
+      Crucially: emotions use estar because they're temporary states, not permanent characteristics. Create a visual: imagine DR. PLACE — a doctor who is always in the right place at the right time.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Is it okay to use apps like Duolingo?</summary>
+    <div class="details-body">
+      <p>Yes, as a supplement — not a replacement. Duolingo provides gamified spaced repetition and context sentences, which are genuinely useful. Its weakness is insufficient depth and too much multiple-choice (recognition, not recall). Pair it with Anki for true active recall, and real conversation/reading for context. The best tool is always the one you actually use consistently.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Why do I forget things after a few days even when I feel like I knew them?</summary>
+    <div class="details-body">
+      <p>This is the <strong>fluency illusion</strong> — reading something and recognising it feels like knowing it, but recognition and recall are completely different processes. You must practice <em>retrieval</em> (producing the answer from memory without prompts) not just review. If you can't produce a conjugation from a blank page, you don't really know it yet. Anki forces retrieval — that's why it works.</p>
+    </div>
+  </details>
+</section>
+
+<hr>
+<div style="text-align:center; color:var(--muted); font-size:0.85rem; padding-bottom: 20px;">
+  🧠 Built on cognitive science &nbsp;·&nbsp; Your brain is the tool — use it right &nbsp;·&nbsp; ¡Buena suerte!
+</div>
+
+</main>
+</body>
+</html>
